@@ -160,6 +160,7 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_sync\
 	$U/_sleep\
+	$U/_sixfive\
 
 UEXTRA=
 ifeq ($(LAB),util)

@@ -9,6 +9,7 @@ main(int argc, char *argv[])
 
   if (argc < 2) {
     fprintf(2, "Usage: sleep time");
+    exit(1);
   }
 
   tick = atoi(argv[1]);

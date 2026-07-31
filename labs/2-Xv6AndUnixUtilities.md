@@ -158,7 +158,7 @@ d
 e
 $ echo deadc0de | memdump p
 64616564
-$ 
+$
 ```
 
 > Implement `memdump()`.

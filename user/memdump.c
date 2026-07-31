@@ -15,9 +15,16 @@ main(int argc, char *argv[])
     printf("Example 2:\n");
     memdump("S", "a string");
     
+    /*
+    s 本身是一个 char *（指针），指向字符串 "another"
+    &s 取的是指针变量 s 自己的地址（即 char **)，
+    强转成 char *传给data
+    */
     printf("Example 3:\n");
     char *s = "another";
     memdump("s", (char *) &s);
+
+    exit(0);
 
     struct sss {
       char *ptr;
@@ -61,5 +68,34 @@ void
 memdump(char *fmt, char *data)
 {
   // Your code here.
+  int i = 0;
+  char flag;
+  //char cont[65];
 
+  flag = fmt[i++];
+
+  while (flag != '\0') {
+    switch (flag) {
+    case 'i':
+      int xint;
+      memcpy(&xint, data, 4);
+      printf("%d\n", xint);
+      data = data + 4;
+      break;
+    case 'S':
+      printf("%s\n", data);
+      break;
+    case 's':
+      char *ptr;
+      memcpy(&ptr, data, 8);
+      printf("%s\n", ptr);
+      break;
+    default:
+      printf("memdump do not suport %s\n", &flag);
+      exit(1);
+      break;
+    }
+
+    flag = fmt[i++];
+  }
 }

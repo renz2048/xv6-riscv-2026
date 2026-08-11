@@ -24,8 +24,6 @@ main(int argc, char *argv[])
     char *s = "another";
     memdump("s", (char *) &s);
 
-    exit(0);
-
     struct sss {
       char *ptr;
       int num1;
@@ -82,13 +80,33 @@ memdump(char *fmt, char *data)
       printf("%d\n", xint);
       data = data + 4;
       break;
+    case 'p':
+      int val;
+      memcpy(&val, data, 8);
+      printf("%x\n", val);
+      data += 8;
+      break;
+    case 'h':
+      uint16 ui;
+      memcpy(&ui, data, 2);
+      printf("%u\n", (uint32)ui);
+      data = data + 2;
+      break;
+    case 'c':
+      printf("%c\n", *data);
+      data += 1;
+      break;
     case 'S':
       printf("%s\n", data);
       break;
     case 's':
       char *ptr;
+      /*
+       * data = &s，&s是变量 s 自身在栈上的地址
+       */
       memcpy(&ptr, data, 8);
       printf("%s\n", ptr);
+      data = data + 8;
       break;
     default:
       printf("memdump do not suport %s\n", &flag);

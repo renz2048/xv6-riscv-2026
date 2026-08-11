@@ -162,4 +162,52 @@ $
 ```
 
 > Implement `memdump()`.
-> 实现 `memdump()`。
+> 实现 `memdump()`
+
+# find ([moderate](https://pdos.csail.mit.edu/6.S081/2025/labs/guidance.html))
+
+This exercise explores pathnames and directories, and the system calls open, read, and fstat.
+本练习探索路径名和目录，以及系统调用 open、read 和 fstat。
+
+> Write a simple version of the UNIX find program for xv6: find all the files in a directory tree with a specific name. Your solution should be in the file user/find.c.
+> 为 xv6 编写一个简化版的 UNIX find 程序：在目录树中查找具有特定名称的所有文件。你的实现应放在文件 user/find.c 中。
+
+Some hints:
+一些提示：
+
+* Look at user/ls.c to see how to read a directory.
+* 查看 user/ls.c 以了解如何读取目录。
+* Use recursion to allow find to descend into sub-directories.
+* 使用递归，使得 find 能够进入子目录。
+* Don't recurse into "." and "..".
+* 不要递归进入 "." 和 ".."。
+* Each time you invoke `make qemu`, it will build a new fs.img, removing files created in a previous run. If you would like to start qemu with the file system from a previous use `make qemu-fs`.
+* 每次调用 `make qemu` 时，它都会构建一个新的 fs.img，删除之前运行中创建的文件。如果你想使用上次的文件系统启动 qemu，请改用 `make qemu-fs`。
+* You'll need to use C strings. Have a look at K&R (the C book), for example Section 5.5.
+* 你将需要使用 C 字符串。请参考 K&R（C 语言经典教材），例如第 5.5 节。
+* Note that == does not compare strings as in Python. Use `strcmp()` instead.
+* 注意 == 不像 Python 中那样比较字符串。请改用 `strcmp()`。
+* Add the program to UPROGS in Makefile.
+* 将该程序添加到 Makefile 的 UPROGS 中。
+
+Your solution should produce the following output (when the file system contains the files `b`, `a/b` and `a/aa/b`):
+你的实现应当产生以下输出（当文件系统中包含文件 `b`、`a/b` 和 `a/aa/b` 时）：
+
+```Shell
+    $ make qemu
+    ...
+    init: starting sh
+    $ echo > b
+    $ mkdir a
+    $ echo > a/b
+    $ mkdir a/aa
+    $ echo > a/aa/b
+    $ find . b
+    ./b
+    ./a/b
+    ./a/aa/b
+    $
+```
+
+Run `make grade` to see what our tests think.
+运行 `make grade` 来查看我们的测试结果。
